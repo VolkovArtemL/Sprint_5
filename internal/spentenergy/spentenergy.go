@@ -13,26 +13,26 @@ const (
 	walkingCaloriesCoefficient = 0.5  // коэффициент для расчета калорий при ходьбе.
 )
 
+var (
+	ErrNegativeSteps   = errors.New("количество шагов отрицательное")
+	ErrInvalidHeight   = errors.New("рост должен быть положительным")
+	ErrInvalidWeight   = errors.New("вес должен быть положительным")
+	ErrInvalidduration = errors.New("длительность должна быть положительной")
+)
+
 func WalkingSpentCalories(steps int, weight, height float64, duration time.Duration) (float64, error) {
 
-	var (
-		ErrNegativeSteps   = errors.New("количество шагов отрицательное")
-		ErrInvalidHeight   = errors.New("рост должен быть положительным")
-		ErrInvalidWeight   = errors.New("вес должен быть положительным")
-		ErrInvalidduration = errors.New("длительность должна быть положительной")
-	)
-
 	switch {
-	case steps < 0:
+	case steps <= 0:
 		return 0, ErrNegativeSteps
 
-	case weight < 0:
+	case weight <= 0:
 		return 0, ErrInvalidWeight
 
-	case height < 0:
+	case height <= 0:
 		return 0, ErrInvalidHeight
 
-	case duration < 0:
+	case duration <= 0:
 		return 0, ErrInvalidduration
 	}
 
@@ -50,24 +50,17 @@ func WalkingSpentCalories(steps int, weight, height float64, duration time.Durat
 
 func RunningSpentCalories(steps int, weight, height float64, duration time.Duration) (float64, error) {
 
-	var (
-		ErrNegativeSteps   = errors.New("количество шагов отрицательное")
-		ErrInvalidHeight   = errors.New("рост должен быть положительным")
-		ErrInvalidWeight   = errors.New("вес должен быть положительным")
-		ErrInvalidduration = errors.New("длительность должна быть положительной")
-	)
-
 	switch {
-	case steps < 0:
+	case steps <= 0:
 		return 0, ErrNegativeSteps
 
-	case weight < 0:
+	case weight <= 0:
 		return 0, ErrInvalidWeight
 
-	case height < 0:
+	case height <= 0:
 		return 0, ErrInvalidHeight
 
-	case duration < 0:
+	case duration <= 0:
 		return 0, ErrInvalidduration
 	}
 
@@ -86,7 +79,7 @@ func MeanSpeed(steps int, height float64, duration time.Duration) float64 {
 		return 0
 	}
 
-	if duration < 0 {
+	if duration <= 0 {
 		return 0
 	}
 
