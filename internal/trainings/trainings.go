@@ -76,13 +76,13 @@ func (t Training) ActionInfo() (string, error) {
 		}
 
 	default:
-		return "неизвестный тип тренировки", fmt.Errorf("%s", t.TrainingType)
+		return "", fmt.Errorf("неизвестный тип тренировки: %s", t.TrainingType)
 	}
 
 	result := fmt.Sprintf("Тип тренировки: %s\n", t.TrainingType)
-	result += fmt.Sprintf("Длительность: %.2f\n", t.Duration.Hours())
-	result += fmt.Sprintf("Дистанция: %.2f\n", distance)
-	result += fmt.Sprintf("Скорость: %.2f\n", meanSpeed)
+	result += fmt.Sprintf("Длительность: %.2f ч.\n", t.Duration.Hours())
+	result += fmt.Sprintf("Дистанция: %.2f км.\n", distance)
+	result += fmt.Sprintf("Скорость: %.2f км/ч\n", meanSpeed)
 	result += fmt.Sprintf("Сожгли калорий: %.2f\n", spentCalories)
 
 	return result, nil

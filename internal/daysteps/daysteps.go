@@ -24,7 +24,7 @@ func (ds *DaySteps) Parse(datastring string) (err error) {
 
 	parts := strings.Split(datastring, ",")
 	if len(parts) != 2 {
-		return fmt.Errorf("")
+		return fmt.Errorf("неверный формат: ожидается 2 поля (шаги, длительность), получено %d", len(parts))
 	}
 
 	steps, err := strconv.Atoi(parts[0])
@@ -38,7 +38,7 @@ func (ds *DaySteps) Parse(datastring string) (err error) {
 
 	duration, err := time.ParseDuration(parts[1])
 	if err != nil {
-		return fmt.Errorf("ошибка парсинга длительности '%s': %w", parts[2], err)
+		return fmt.Errorf("ошибка парсинга длительности '%s': %w", parts[1], err)
 	}
 	if duration <= 0 {
 		return fmt.Errorf("продолжительность должна быть больше 0, получена %v", duration)
@@ -50,6 +50,19 @@ func (ds *DaySteps) Parse(datastring string) (err error) {
 }
 
 func (ds DaySteps) ActionInfo() (string, error) {
+
+	if ds.Steps <= 0 {
+		return "", fmt.Errorf("количество шагов должно быть больше 0, получено %d", ds.Steps)
+	}
+	if ds.Duration <= 0 {
+		return "", fmt.Errorf("продолжительность должна быть больше 0, получена %v", ds.Duration)
+	}
+	if ds.Personal.Weight <= 0 {
+		return "", fmt.Errorf("вес должен быть положительным, получен %.2f", ds.Personal.Weight)
+	}
+	if ds.Personal.Height <= 0 {
+		return "", fmt.Errorf("рост должен быть положительным, получен %.2f", ds.Personal.Height)
+	}
 
 	distance := spentenergy.Distance(ds.Steps, ds.Personal.Height)
 
