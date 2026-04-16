@@ -1,13 +1,69 @@
 package daysteps
 
+import (
+	"fmt"
+	"internal/personaldata"
+	"internal/spentenergy"
+	"strconv"
+	"strings"
+	"time"
+)
+
 type DaySteps struct {
-	// TODO: добавить поля
+	Steps    int
+	Duration time.Duration
+	personaldata.Personal
 }
 
 func (ds *DaySteps) Parse(datastring string) (err error) {
-	// TODO: реализовать функцию
+
+	if datastring == "" {
+		return fmt.Errorf("пустая строка")
+	}
+
+	parts := strings.Split(datastring, ",")
+	if len(parts) != 2 {
+		return fmt.Errorf("")
+	}
+
+	steps, err := strconv.Atoi(parts[0])
+	if err != nil {
+		return fmt.Errorf("ошибка конвертации шагов '%s': %w", parts[0], err)
+	}
+	if steps <= 0 {
+		return fmt.Errorf("количество шагов должно быть больше 0, получено %d", steps)
+	}
+	ds.Steps = steps
+
+	duration, err := time.ParseDuration(parts[1])
+	if err != nil {
+		return fmt.Errorf("ошибка парсинга длительности '%s': %w", parts[2], err)
+	}
+	if duration <= 0 {
+		return fmt.Errorf("продолжительность должна быть больше 0, получена %v", duration)
+	}
+	ds.Duration = duration
+
+	return nil
+
 }
 
 func (ds DaySteps) ActionInfo() (string, error) {
-	// TODO: реализовать функцию
+
+	distance := spentenergy.Distance(ds.Steps, ds.Personal.Height)
+
+	spentCalories, err := spentenergy.WalkingSpentCalories(
+		ds.Steps,
+		ds.Personal.Weight,
+		ds.Personal.Height,
+		ds.Duration)
+	if err != nil {
+		return "", fmt.Errorf("ошибка подсчета потраченных калорий: %w", err)
+	}
+
+	result := fmt.Sprintf("Количество шагов: %d.\n", ds.Steps)
+	result += fmt.Sprintf("Дистанция составила %.2f км.\n", distance)
+	result += fmt.Sprintf("Вы сожгли %.2f ккал.\n", spentCalories)
+
+	return result, nil
 }
